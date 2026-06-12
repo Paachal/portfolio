@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Paschal Nkwopara — Full Stack & AI Systems Developer</title>
+<meta name="description" content="Full Stack Developer, Backend Engineer, and AI Systems Developer based in Nigeria. Building intelligent software that solves real-world problems."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-base:#080B14;
+  --bg-surface:#0D1220;
+  --bg-card:#111827;
+  --bg-card-hover:#161e2e;
+  --accent:#2563EB;
+  --accent-cyan:#06B6D4;
+  --accent-grad:linear-gradient(135deg,#2563EB,#06B6D4);
+  --accent-grad-text:linear-gradient(135deg,#60A5FA,#22D3EE);
+  --text-primary:#F0F4FF;
+  --text-secondary:#94A3B8;
+  --text-muted:#4A5568;
+  --border:#1E293B;
+  --border-glow:rgba(37,99,235,0.3);
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg-base);color:var(--text-primary);font-family:var(--font-body);overflow-x:hidden;line-height:1.6}
+::selection{background:rgba(37,99,235,0.35);color:#fff}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg-base)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* ── LOADING SCREEN ─────────────────────────────── */
+#loader{position:fixed;inset:0;background:var(--bg-base);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem;transition:opacity .6s ease,visibility .6s ease}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-logo{font-family:var(--font-mono);font-size:1.5rem;color:var(--accent-cyan);letter-spacing:.1em}
+.loader-bar{width:200px;height:2px;background:var(--border);border-radius:2px;overflow:hidden}
+.loader-fill{height:100%;background:var(--accent-grad);border-radius:2px;animation:loadfill 1.8s ease forwards}
+@keyframes loadfill{from{width:0}to{width:100%}}
+
+/* ── NAV ─────────────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background .3s,box-shadow .3s;padding:0 2rem}
+nav.scrolled{background:rgba(8,11,20,.92);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--border)}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav-logo{font-family:var(--font-mono);font-size:.9rem;color:var(--accent-cyan);text-decoration:none;letter-spacing:.05em}
+.nav-logo span{color:var(--text-secondary)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s;letter-spacing:.03em}
+.nav-links a:hover{color:var(--text-primary)}
+.nav-cta{background:var(--accent-grad);color:#fff;padding:.5rem 1.25rem;border-radius:6px;font-size:.85rem;font-weight:600;text-decoration:none;letter-spacing:.03em;transition:opacity .2s,transform .2s}
+.nav-cta:hover{opacity:.9;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text-primary);border-radius:2px;transition:.3s}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(8,11,20,.97);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--text-primary);text-decoration:none;font-size:1.4rem;font-family:var(--font-display);font-weight:600}
+
+/* ── SECTIONS ────────────────────────────────────── */
+section{padding:7rem 2rem}
+.container{max-width:1280px;margin:0 auto}
+.section-label{font-family:var(--font-mono);font-size:.75rem;color:var(--accent-cyan);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.75rem;display:flex;align-items:center;gap:.75rem}
+.section-label::before{content:'';display:block;width:2rem;height:1px;background:var(--accent-cyan)}
+.section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.1;margin-bottom:1rem}
+.grad-text{background:var(--accent-grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-subtitle{color:var(--text-secondary);font-size:1.05rem;max-width:560px;line-height:1.7}
+.section-divider{width:3rem;height:3px;background:var(--accent-grad);border-radius:2px;margin:1.5rem 0}
+
+/* ── REVEAL ANIMATIONS ───────────────────────────── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .65s cubic-bezier(.215,.61,.355,1),transform .65s cubic-bezier(.215,.61,.355,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .65s cubic-bezier(.215,.61,.355,1),transform .65s cubic-bezier(.215,.61,.355,1)}
+.reveal-left.visible{opacity:1;transform:none}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}.delay-4{transition-delay:.4s}.delay-5{transition-delay:.5s}
+
+/* ── HERO ─────────────────────────────────────────── */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:5rem;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;opacity:.35;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%)}
+.hero-glow{position:absolute;top:-20%;left:50%;transform:translateX(-50%);width:800px;height:600px;background:radial-gradient(ellipse,rgba(37,99,235,.2) 0%,rgba(6,182,212,.08) 40%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:1280px;margin:0 auto;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--border-glow);background:rgba(37,99,235,.08);padding:.4rem 1rem;border-radius:100px;font-family:var(--font-mono);font-size:.75rem;color:var(--accent-cyan);letter-spacing:.08em;margin-bottom:1.5rem}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--accent-cyan);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.hero-name{font-family:var(--font-display);font-size:clamp(1rem,2vw,1.2rem);color:var(--text-secondary);font-weight:400;letter-spacing:.08em;margin-bottom:.5rem;text-transform:uppercase}
+.hero-headline{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,4.8rem);font-weight:700;line-height:1.08;letter-spacing:-.02em;margin-bottom:1.5rem}
+.hero-terminal{font-family:var(--font-mono);font-size:clamp(.9rem,2vw,1.1rem);color:var(--accent-cyan);margin-bottom:2rem;min-height:1.6em}
+.cursor{display:inline-block;width:2px;height:1.1em;background:var(--accent-cyan);vertical-align:middle;margin-left:2px;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-sub{font-size:clamp(.95rem,1.5vw,1.1rem);color:var(--text-secondary);max-width:580px;line-height:1.75;margin-bottom:2.5rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--accent-grad);color:#fff;padding:.8rem 2rem;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .2s,box-shadow .2s;display:inline-flex;align-items:center;gap:.5rem}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,99,235,.4)}
+.btn-secondary{background:transparent;color:var(--text-primary);padding:.8rem 2rem;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--border);transition:border-color .2s,background .2s;display:inline-flex;align-items:center;gap:.5rem}
+.btn-secondary:hover{border-color:var(--accent);background:rgba(37,99,235,.06)}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:3rem;border-top:1px solid var(--border);flex-wrap:wrap}
+.hero-stat-num{font-family:var(--font-display);font-size:2.2rem;font-weight:700;background:var(--accent-grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-stat-label{font-size:.8rem;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;margin-top:.2rem}
+
+/* ── ABOUT ────────────────────────────────────────── */
+#about{background:var(--bg-surface)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:4rem}
+.about-text p{color:var(--text-secondary);line-height:1.85;margin-bottom:1.25rem;font-size:1rem}
+.about-text p strong{color:var(--text-primary);font-weight:600}
+.about-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.about-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(37,99,235,.04),transparent);pointer-events:none}
+.about-card-icon{font-size:1.5rem;margin-bottom:.75rem}
+.about-card h4{font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:.5rem}
+.about-card p{color:var(--text-secondary);font-size:.875rem;line-height:1.6}
+.edu-tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.2);padding:.35rem .9rem;border-radius:100px;font-family:var(--font-mono);font-size:.75rem;color:var(--accent-cyan);letter-spacing:.05em;margin-bottom:1.5rem}
+
+/* ── SKILLS ───────────────────────────────────────── */
+#skills{}
+.skills-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;flex-wrap:wrap;gap:1.5rem}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.skill-group{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:border-color .25s,transform .25s}
+.skill-group:hover{border-color:var(--border-glow);transform:translateY(-3px)}
+.skill-group-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem}
+.skill-group-icon{width:38px;height:38px;border-radius:10px;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.skill-group-title{font-family:var(--font-display);font-size:.9rem;font-weight:600;color:var(--text-primary)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.skill-tag{background:rgba(255,255,255,.04);border:1px solid var(--border);padding:.25rem .7rem;border-radius:6px;font-family:var(--font-mono);font-size:.72rem;color:var(--text-secondary);transition:background .2s,color .2s,border-color .2s}
+.skill-tag:hover{background:rgba(37,99,235,.12);color:var(--accent-cyan);border-color:rgba(37,99,235,.3)}
+
+/* ── SERVICES ─────────────────────────────────────── */
+#services{background:var(--bg-surface)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-top:3.5rem}
+.service-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:border-color .25s,transform .25s;position:relative;overflow:hidden;cursor:default}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent-grad);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.service-card:hover{border-color:var(--border-glow);transform:translateY(-4px)}
+.service-card:hover::after{transform:scaleX(1)}
+.service-icon{font-size:2rem;margin-bottom:1rem;display:block}
+.service-title{font-family:var(--font-display);font-size:1.05rem;font-weight:600;margin-bottom:.6rem}
+.service-desc{color:var(--text-secondary);font-size:.875rem;line-height:1.65}
+
+/* ── PROJECTS ─────────────────────────────────────── */
+#projects{}
+.projects-controls{display:flex;align-items:center;justify-content:space-between;margin:2.5rem 0;flex-wrap:wrap;gap:1rem}
+.filter-tabs{display:flex;gap:.5rem;flex-wrap:wrap}
+.filter-tab{background:transparent;border:1px solid var(--border);color:var(--text-secondary);padding:.4rem 1rem;border-radius:100px;font-size:.8rem;font-weight:500;cursor:pointer;transition:all .2s;font-family:var(--font-body)}
+.filter-tab.active,.filter-tab:hover{background:rgba(37,99,235,.15);border-color:var(--accent);color:var(--text-primary)}
+.search-box{display:flex;align-items:center;gap:.5rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.4rem 1rem;transition:border-color .2s}
+.search-box:focus-within{border-color:var(--accent)}
+.search-box input{background:none;border:none;outline:none;color:var(--text-primary);font-size:.875rem;font-family:var(--font-body);width:200px}
+.search-box input::placeholder{color:var(--text-muted)}
+.search-icon{color:var(--text-muted);font-size:.9rem}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem}
+.project-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;display:flex;flex-direction:column}
+.project-card:hover{transform:translateY(-5px);border-color:var(--border-glow);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.project-card.hidden{display:none}
+.project-thumb{height:180px;background:var(--bg-surface);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.project-thumb-bg{position:absolute;inset:0;opacity:.08}
+.project-thumb-icon{font-size:3rem;position:relative;z-index:1}
+.project-badge{position:absolute;top:.75rem;right:.75rem;background:rgba(37,99,235,.2);border:1px solid rgba(37,99,235,.3);padding:.2rem .6rem;border-radius:100px;font-family:var(--font-mono);font-size:.65rem;color:var(--accent-cyan);z-index:2}
+.project-badge.private{background:rgba(234,179,8,.12);border-color:rgba(234,179,8,.3);color:#FCD34D}
+.project-body{padding:1.5rem;flex:1;display:flex;flex-direction:column}
+.project-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.85rem}
+.project-tag{background:rgba(255,255,255,.04);border:1px solid var(--border);padding:.15rem .55rem;border-radius:4px;font-family:var(--font-mono);font-size:.65rem;color:var(--text-muted)}
+.project-title{font-family:var(--font-display);font-size:1.1rem;font-weight:600;margin-bottom:.5rem;color:var(--text-primary)}
+.project-desc{color:var(--text-secondary);font-size:.85rem;line-height:1.65;flex:1;margin-bottom:1.25rem}
+.project-impact{background:rgba(37,99,235,.06);border-left:2px solid var(--accent);padding:.6rem .85rem;border-radius:0 6px 6px 0;margin-bottom:1.25rem;font-size:.8rem;color:var(--text-secondary)}
+.project-impact strong{color:var(--accent-cyan);font-size:.7rem;display:block;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.2rem}
+.project-links{display:flex;gap:.75rem;margin-top:auto}
+.project-link{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.55rem;border-radius:8px;font-size:.8rem;font-weight:600;text-decoration:none;transition:all .2s}
+.project-link.demo{background:var(--accent-grad);color:#fff}
+.project-link.demo:hover{opacity:.9}
+.project-link.demo.disabled{background:rgba(255,255,255,.06);color:var(--text-muted);pointer-events:none}
+.project-link.github{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text-secondary)}
+.project-link.github:hover{border-color:var(--accent);color:var(--text-primary)}
+
+/* ── EXPERIENCE ───────────────────────────────────── */
+#experience{background:var(--bg-surface)}
+.experience-layout{display:grid;grid-template-columns:1fr 1.6fr;gap:5rem;margin-top:4rem;align-items:start}
+.exp-sidebar{}
+.exp-sidebar-item{padding:1rem 1.25rem;border-radius:10px;cursor:pointer;transition:background .2s;border:1px solid transparent;margin-bottom:.5rem}
+.exp-sidebar-item.active{background:rgba(37,99,235,.1);border-color:var(--border-glow)}
+.exp-sidebar-item h4{font-family:var(--font-display);font-size:.9rem;font-weight:600;margin-bottom:.2rem}
+.exp-sidebar-item p{font-size:.78rem;color:var(--text-muted);font-family:var(--font-mono)}
+.exp-main{}
+.exp-entry{display:none}
+.exp-entry.active{display:block}
+.exp-entry h3{font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin-bottom:.4rem}
+.exp-period{font-family:var(--font-mono);font-size:.75rem;color:var(--accent-cyan);letter-spacing:.08em;margin-bottom:1.25rem}
+.exp-list{list-style:none;display:flex;flex-direction:column;gap:.75rem}
+.exp-list li{display:flex;gap:.75rem;color:var(--text-secondary);font-size:.9rem;line-height:1.65}
+.exp-list li::before{content:'▸';color:var(--accent-cyan);flex-shrink:0;margin-top:.05rem}
+
+/* ── WHY ME ───────────────────────────────────────── */
+#why{}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-top:3.5rem}
+.why-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:border-color .25s,transform .25s}
+.why-card:hover{border-color:var(--border-glow);transform:translateY(-3px)}
+.why-icon{font-size:1.75rem;margin-bottom:.9rem}
+.why-title{font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:.5rem}
+.why-text{color:var(--text-secondary);font-size:.875rem;line-height:1.65}
+
+/* ── TESTIMONIALS ─────────────────────────────────── */
+#testimonials{background:var(--bg-surface)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-top:3.5rem}
+.testimonial-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.testimonial-placeholder{color:var(--text-muted);font-size:.875rem;font-style:italic}
+.testimonial-coming{font-family:var(--font-mono);font-size:.7rem;color:var(--accent-cyan);letter-spacing:.1em;margin-top:.6rem;opacity:.6}
+.testimonial-avatar{width:48px;height:48px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1rem}
+
+/* ── CONTACT ──────────────────────────────────────── */
+#contact{}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;margin-top:4rem;align-items:start}
+.contact-info h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;margin-bottom:1.5rem}
+.contact-item{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem}
+.contact-item-icon{width:42px;height:42px;border-radius:10px;background:rgba(37,99,235,.1);border:1px solid var(--border-glow);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.contact-item-label{font-size:.75rem;color:var(--text-muted);font-family:var(--font-mono);letter-spacing:.05em;margin-bottom:.15rem}
+.contact-item-value{font-size:.9rem;color:var(--text-primary)}
+.contact-item-value a{color:var(--text-primary);text-decoration:none;transition:color .2s}
+.contact-item-value a:hover{color:var(--accent-cyan)}
+.social-links{display:flex;gap:.75rem;margin-top:2rem}
+.social-link{width:42px;height:42px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1rem;transition:border-color .2s,transform .2s}
+.social-link:hover{border-color:var(--accent);transform:translateY(-2px)}
+.contact-form{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:2.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{margin-bottom:1.25rem;display:flex;flex-direction:column;gap:.5rem}
+.form-group label{font-size:.8rem;font-weight:500;color:var(--text-secondary);letter-spacing:.04em}
+.form-group input,.form-group textarea,.form-group select{background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;color:var(--text-primary);font-family:var(--font-body);font-size:.9rem;outline:none;transition:border-color .2s;width:100%}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--accent)}
+.form-group textarea{resize:vertical;min-height:140px}
+.form-group .error-msg{font-size:.75rem;color:#F87171;display:none}
+.form-group.has-error input,.form-group.has-error textarea{border-color:#F87171}
+.form-group.has-error .error-msg{display:block}
+.btn-submit{background:var(--accent-grad);color:#fff;border:none;padding:.9rem 2rem;border-radius:8px;font-weight:600;font-size:.95rem;cursor:pointer;width:100%;transition:transform .2s,box-shadow .2s;font-family:var(--font-body)}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,99,235,.4)}
+.form-success{display:none;text-align:center;padding:2rem;color:var(--accent-cyan);font-size:1rem}
+
+/* ── FOOTER ───────────────────────────────────────── */
+footer{background:var(--bg-surface);border-top:1px solid var(--border);padding:2.5rem 2rem;text-align:center}
+.footer-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:var(--font-mono);font-size:.85rem;color:var(--accent-cyan)}
+.footer-copy{color:var(--text-muted);font-size:.8rem}
+.back-to-top{background:rgba(37,99,235,.15);border:1px solid var(--border-glow);color:var(--accent-cyan);padding:.45rem 1rem;border-radius:100px;font-size:.8rem;text-decoration:none;transition:background .2s}
+.back-to-top:hover{background:rgba(37,99,235,.25)}
+
+/* ── DARK/LIGHT TOGGLE (dark only for now with toggle control shown) ── */
+.theme-toggle{background:none;border:1px solid var(--border);border-radius:100px;padding:.3rem .75rem;font-size:.75rem;color:var(--text-secondary);cursor:pointer;font-family:var(--font-mono);transition:border-color .2s}
+.theme-toggle:hover{border-color:var(--accent);color:var(--text-primary)}
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+@media(max-width:1024px){
+  .about-grid{grid-template-columns:1fr}
+  .experience-layout{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  nav .nav-links,.nav-cta,.theme-toggle{display:none}
+  .hamburger{display:flex}
+  section{padding:5rem 1.25rem}
+  .hero-stats{gap:2rem}
+  .form-row{grid-template-columns:1fr}
+  .footer-inner{flex-direction:column;text-align:center}
+  .projects-grid,.skills-grid,.services-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">Paschal.dev</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">P<span>.</span>dev</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div style="display:flex;gap:.75rem;align-items:center">
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">◑ Theme</button>
+      <a href="mailto:paschal0623chizi@gmail.com" class="nav-cta">Hire Me</a>
+    </div>
+    <div class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMobile()">About</a>
+  <a href="#skills" onclick="toggleMobile()">Skills</a>
+  <a href="#projects" onclick="toggleMobile()">Projects</a>
+  <a href="#services" onclick="toggleMobile()">Services</a>
+  <a href="#experience" onclick="toggleMobile()">Experience</a>
+  <a href="#contact" onclick="toggleMobile()">Contact</a>
+  <a href="mailto:paschal0623chizi@gmail.com" class="nav-cta" onclick="toggleMobile()">Hire Me</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content container">
+    <div class="reveal">
+      <div class="hero-badge">🟢 Available for freelance & full-time opportunities</div>
+    </div>
+    <div class="reveal delay-1">
+      <p class="hero-name">Nkwopara Onyedikachi Paschal</p>
+      <h1 class="hero-headline">Building <span class="grad-text">Intelligent Software</span><br/>That Solves Real-World<br/>Problems.</h1>
+    </div>
+    <div class="reveal delay-2">
+      <p class="hero-terminal"><span id="typed-text"></span><span class="cursor"></span></p>
+    </div>
+    <div class="reveal delay-3">
+      <p class="hero-sub">I design and build scalable web applications, AI-powered systems, expert systems, computer vision solutions, and automation tools using Python and modern web technologies.</p>
+    </div>
+    <div class="reveal delay-4 hero-actions">
+      <a href="#projects" class="btn-primary">→ View My Work</a>
+      <a href="mailto:paschal0623chizi@gmail.com" class="btn-secondary">↗ Let's Talk</a>
+      <a href="#" class="btn-secondary" title="Download CV">⬇ Download CV</a>
+    </div>
+    <div class="reveal delay-5 hero-stats">
+      <div>
+        <div class="hero-stat-num">5+</div>
+        <div class="hero-stat-label">Years Python Dev</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">9+</div>
+        <div class="hero-stat-label">Live Projects</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">AI Domains</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">∞</div>
+        <div class="hero-stat-label">Problems Solved</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label reveal">About</p>
+    <h2 class="section-title reveal delay-1">The Developer<br/><span class="grad-text">Behind the Systems</span></h2>
+    <div class="about-grid">
+      <div class="about-text reveal-left">
+        <div class="edu-tag">🎓 Final-Year IT Student — FUTO, Nigeria</div>
+        <p>Five years ago, I wrote my first Python script. Today, I ship production systems that combine machine learning, expert system reasoning, computer vision, and scalable backend architecture into tools people actually use.</p>
+        <p>My focus isn't technology for its own sake. It's <strong>outcome</strong>. Every system I build starts with a real problem — attendance fraud, vehicle misdiagnosis, inaccessible healthcare knowledge — and ends with software that meaningfully addresses it.</p>
+        <p>I work primarily in <strong>Python + FastAPI</strong> on the backend, with a growing specialisation in AI application development: training models with TensorFlow/Keras, wiring Claude API integrations, building inference engines, and deploying computer vision pipelines using MediaPipe and facial recognition systems.</p>
+        <p>I'm comfortable owning the full project lifecycle — from initial architecture decisions to production deployment — and I've built systems that touch healthcare, agriculture, logistics, finance, and education.</p>
+        <p>Outside of building: I create developer content, explore algorithmic trading, and enjoy pushing the limits of what's possible in the browser with Three.js and WebGL.</p>
+      </div>
+      <div class="reveal delay-2">
+        <div class="about-card">
+          <div class="about-card-icon">🧠</div>
+          <h4>AI & Expert Systems</h4>
+          <p>Rule-based inference engines, knowledge bases, domain-specific AI applications. I model expertise into software that makes intelligent decisions.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">⚡</div>
+          <h4>Backend Engineering</h4>
+          <p>FastAPI microservices, MongoDB data architecture, REST API design, authentication systems, and production deployment pipelines.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">👁️</div>
+          <h4>Computer Vision</h4>
+          <p>Facial recognition, liveness detection, geofencing, and real-time image analysis using MediaPipe and custom ML models.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🌐</div>
+          <h4>Full Stack Delivery</h4>
+          <p>End-to-end ownership from database schema to pixel-perfect, mobile-optimised frontends with modern JavaScript and Three.js.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="skills-intro">
+      <div>
+        <p class="section-label reveal">Tech Stack</p>
+        <h2 class="section-title reveal delay-1">Tools I Build<br/><span class="grad-text">Production Systems With</span></h2>
+      </div>
+      <p class="section-subtitle reveal delay-2" style="max-width:360px">A battle-tested toolkit across the full spectrum of modern software engineering.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-header"><div class="skill-group-icon">🖥️</div><span class="skill-group-title">Languages</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span><span class="skill-tag">JavaScript</span><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">MQL5</span>
+        </div>
+      </div>
+      <div class="skill-group reveal delay-1">
+        <div class="skill-group-header"><div class="skill-group-icon">⚙️</div><span class="skill-group-title">Backend</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag">FastAPI</span><span class="skill-tag">REST API Design</span><span class="skill-tag">Authentication</span><span class="skill-tag">System Design</span>
+        </div>
+      </div>
+      <div class="skill-group reveal delay-2">
+        <div class="skill-group-header"><div class="skill-group-icon">🤖</div><span class="skill-group-title">Artificial Intelligence</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag">TensorFlow</span><span class="skill-tag">Keras</span><span class="skill-tag">Expert Systems</span><span class="skill-tag">Rule-Based Inference</span><span class="skill-tag">Knowledge Bases</span><span class="skill-tag">MobileNetV2</span>
+        </div>
+      </div>
+      <div class="skill-group reveal delay-3">
+        <div class="skill-group-header"><div class="skill-group-icon">🗄️</div><span class="skill-group-title">Database</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag">MongoDB</span><span class="skill-tag">Data Architecture</span><span class="skill-tag">Schema Design</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-header"><div class="skill-group-icon">🎨</div><span class="skill-group-title">Frontend</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag">Vanilla JS</span><span class="skill-tag">Three.js</span><span class="skill-tag">WebGL</span><span class="skill-tag">Responsive Design</span><span class="skill-tag">Mobile-First</span>
+        </div>
+      </div>
+      <div class="skill-group reveal delay-1">
+        <div class="skill-group-header"><div class="skill-group-icon">👁️</div><span class="skill-group-title">Computer Vision</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag">MediaPipe</span><span class="skill-tag">Facial Recognition</span><span class="skill-tag">Liveness Detection</span><span class="skill-tag">Image Classification</span>
+        </div>
+      </div>
+      <div class="skill-group reveal delay-2">
+        <div class="skill-group-header"><div class="skill-group-icon">🔗</div><span class="skill-group-title">APIs & Automation</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag">Anthropic Claude API</span><span class="skill-tag">Playwright</span><span class="skill-tag">MetaTrader 5</span><span class="skill-tag">Workflow Automation</span>
+        </div>
+      </div>
+      <div class="skill-group reveal delay-3">
+        <div class="skill-group-header"><div class="skill-group-icon">🛡️</div><span class="skill-group-title">Security & Other</span></div>
+        <div class="skill-tags">
+          <span class="skill-tag">Geofencing</span><span class="skill-tag">Device Fingerprinting</span><span class="skill-tag">QR Auth</span><span class="skill-tag">Deployment</span><span class="skill-tag">Debugging</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <p class="section-label reveal">Services</p>
+    <h2 class="section-title reveal delay-1">What I Can<br/><span class="grad-text">Build for You</span></h2>
+    <p class="section-subtitle reveal delay-2">From concept through deployment — I deliver systems that solve real business problems.</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">🔧</span>
+        <h3 class="service-title">Full Stack Web Development</h3>
+        <p class="service-desc">End-to-end application development: database design, backend API, and responsive frontend — architected for scale and maintained for longevity.</p>
+      </div>
+      <div class="service-card reveal delay-1">
+        <span class="service-icon">⚡</span>
+        <h3 class="service-title">Backend API Development</h3>
+        <p class="service-desc">Production-grade FastAPI systems with clean data models, authentication flows, and developer-friendly documentation.</p>
+      </div>
+      <div class="service-card reveal delay-2">
+        <span class="service-icon">🤖</span>
+        <h3 class="service-title">AI Application Development</h3>
+        <p class="service-desc">Intelligent systems powered by machine learning, LLM integrations, and rule-based reasoning — applied to healthcare, agriculture, logistics, and more.</p>
+      </div>
+      <div class="service-card reveal delay-3">
+        <span class="service-icon">🧠</span>
+        <h3 class="service-title">Expert System Development</h3>
+        <p class="service-desc">Knowledge-based decision-support applications with structured inference engines — modelling domain expertise into explainable, trustworthy software.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">👁️</span>
+        <h3 class="service-title">Computer Vision Solutions</h3>
+        <p class="service-desc">Facial recognition, liveness detection, and image analysis pipelines for identity verification, attendance management, and quality inspection.</p>
+      </div>
+      <div class="service-card reveal delay-1">
+        <span class="service-icon">⚙️</span>
+        <h3 class="service-title">Automation Solutions</h3>
+        <p class="service-desc">Workflow automation using Python, Playwright, and custom tooling — eliminating manual processes and turning repetitive tasks into code.</p>
+      </div>
+      <div class="service-card reveal delay-2">
+        <span class="service-icon">📈</span>
+        <h3 class="service-title">Trading Technology</h3>
+        <p class="service-desc">Custom MetaTrader 5 tools, automated trading strategies, and trade analysis dashboards for algorithmic traders and prop desks.</p>
+      </div>
+      <div class="service-card reveal delay-3">
+        <span class="service-icon">💡</span>
+        <h3 class="service-title">Technical Consulting</h3>
+        <p class="service-desc">Helping businesses choose the right architecture, technology stack, and implementation approach for their specific requirements and constraints.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label reveal">Featured Work</p>
+    <h2 class="section-title reveal delay-1">Projects That<br/><span class="grad-text">Ship to Production</span></h2>
+    <p class="section-subtitle reveal delay-2">Each project addresses a real problem. Click through to see them live.</p>
+    <div class="projects-controls reveal delay-3">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All Projects</button>
+        <button class="filter-tab" data-filter="ai">AI / ML</button>
+        <button class="filter-tab" data-filter="backend">Backend</button>
+        <button class="filter-tab" data-filter="frontend">Frontend</button>
+        <button class="filter-tab" data-filter="automation">Automation</button>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="projectSearch" placeholder="Search projects..." aria-label="Search projects"/>
+      </div>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+
+      <!-- Project 1 -->
+      <div class="project-card reveal" data-tags="ai backend" data-title="AI Medical Symptom Checker">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#0D1220,#111827)">
+          <div class="project-thumb-icon">🏥</div>
+          <span class="project-badge">Live ↗</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">FastAPI</span><span class="project-tag">Expert System</span><span class="project-tag">MongoDB</span><span class="project-tag">Python</span></div>
+          <h3 class="project-title">AI Medical Symptom Checker</h3>
+          <p class="project-desc">A knowledge-based expert system that takes patient-reported symptoms and returns a preliminary diagnosis with severity assessment and recommended next steps. Rule-based inference applied to healthcare decision support.</p>
+          <div class="project-impact"><strong>Business Impact</strong>Demonstrates the ability to model domain expertise into intelligent decision-support systems that can assist clinical triage workflows.</div>
+          <div class="project-links">
+            <a href="https://medical-symptom-checker-ngpx.onrender.com" target="_blank" rel="noopener" class="project-link demo">↗ Live Demo</a>
+            <a href="https://github.com/paachal" target="_blank" rel="noopener" class="project-link github">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card reveal delay-1" data-tags="ai backend cv" data-title="Geo-Fenced Facial Recognition Attendance">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#0D1220,#111827)">
+          <div class="project-thumb-icon">📍</div>
+          <span class="project-badge">Live ↗</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">FastAPI</span><span class="project-tag">MediaPipe</span><span class="project-tag">Geofencing</span><span class="project-tag">CV</span></div>
+          <h3 class="project-title">Geo-Fenced Facial Recognition Attendance</h3>
+          <p class="project-desc">Multi-factor smart attendance system combining GPS geofencing, facial recognition, liveness detection, QR authentication, and device tracking. Built for higher institutions to eliminate proxy attendance.</p>
+          <div class="project-impact"><strong>Business Impact</strong>Eliminates buddy punching and proxy attendance through layered verification — each mechanism adds a distinct security dimension.</div>
+          <div class="project-links">
+            <a href="https://attendance-system-56x6.onrender.com" target="_blank" rel="noopener" class="project-link demo">↗ Live Demo</a>
+            <a href="https://github.com/paachal" target="_blank" rel="noopener" class="project-link github">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card reveal delay-2" data-tags="ai backend" data-title="Vehicle Fault Diagnosis Expert System">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#0D1220,#111827)">
+          <div class="project-thumb-icon">🚗</div>
+          <span class="project-badge">Live ↗</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">Expert System</span><span class="project-tag">FastAPI</span><span class="project-tag">MongoDB</span><span class="project-tag">Knowledge Base</span></div>
+          <h3 class="project-title">Vehicle Fault Diagnosis Expert System</h3>
+          <p class="project-desc">Inference engine traversing a 30+ rule knowledge base across engine, brakes, cooling, electrical, and transmission. Outputs diagnosis, likely causes, severity rating, and repair guidance.</p>
+          <div class="project-impact"><strong>Business Impact</strong>Demonstrates explainable AI through rule-based reasoning — a transparent alternative to black-box models for safety-critical diagnostics.</div>
+          <div class="project-links">
+            <a href="https://vehicle-expert-system.onrender.com" target="_blank" rel="noopener" class="project-link demo">↗ Live Demo</a>
+            <a href="https://github.com/paachal" target="_blank" rel="noopener" class="project-link github">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="project-card reveal" data-tags="ai backend" data-title="AI Public Transport Route Recommender">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#0D1220,#111827)">
+          <div class="project-thumb-icon">🚌</div>
+          <span class="project-badge">Live ↗</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">FastAPI</span><span class="project-tag">Python</span><span class="project-tag">MongoDB</span><span class="project-tag">Routing AI</span></div>
+          <h3 class="project-title">AI Public Transport Route Recommender</h3>
+          <p class="project-desc">Intelligent public transport recommendation engine providing optimal route suggestions, fare estimates, and journey times using route scoring and multi-criteria decision analysis.</p>
+          <div class="project-impact"><strong>Business Impact</strong>Applies optimisation and decision-support to urban mobility — demonstrating AI utility in infrastructure and logistics.</div>
+          <div class="project-links">
+            <a href="https://transit-ai-l9o3.onrender.com" target="_blank" rel="noopener" class="project-link demo">↗ Live Demo</a>
+            <a href="https://github.com/paachal" target="_blank" rel="noopener" class="project-link github">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="project-card reveal delay-1" data-tags="ai backend cv" data-title="Crop Disease Detection Web App">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#0D1220,#111827)">
+          <div class="project-thumb-icon">🌿</div>
+          <span class="project-badge">In Progress</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">TensorFlow</span><span class="project-tag">Keras</span><span class="project-tag">MobileNetV2</span><span class="project-tag">FastAPI</span></div>
+          <h3 class="project-title">Crop Disease Detection Web App</h3>
+          <p class="project-desc">AI-powered crop disease detection for smallholder farmers. Classifies uploaded images using MobileNetV2 trained on PlantVillage data, returns treatment recommendations and maintains diagnosis history.</p>
+          <div class="project-impact"><strong>Business Impact</strong>Applies computer vision to agricultural productivity — putting expert-level disease identification in farmers' hands via a mobile web interface.</div>
+          <div class="project-links">
+            <a class="project-link demo disabled">🔨 In Development</a>
+            <a href="https://github.com/paachal" target="_blank" rel="noopener" class="project-link github">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 6 -->
+      <div class="project-card reveal delay-2" data-tags="ai frontend" data-title="AI-Powered CV Resume Analyzer">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#0D1220,#111827)">
+          <div class="project-thumb-icon">📄</div>
+          <span class="project-badge">In Progress</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">Claude API</span><span class="project-tag">HTML</span><span class="project-tag">JavaScript</span></div>
+          <h3 class="project-title">AI-Powered CV / Resume Analyzer</h3>
+          <p class="project-desc">Single-file tool that analyses uploaded resumes using the Claude API, returning ATS compatibility scores, formatting evaluations, keyword density insights, and actionable improvement suggestions.</p>
+          <div class="project-impact"><strong>Business Impact</strong>Demonstrates LLM integration and practical productivity tooling — delivering expert-level CV feedback at zero marginal cost.</div>
+          <div class="project-links">
+            <a class="project-link demo disabled">🔨 Coming Soon</a>
+            <a href="https://github.com/paachal" target="_blank" rel="noopener" class="project-link github">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 7 -->
+      <div class="project-card reveal" data-tags="frontend" data-title="3D Gaming Laptop Showroom">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#0D1220,#111827)">
+          <div class="project-thumb-icon">💻</div>
+          <span class="project-badge">In Progress</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">Three.js</span><span class="project-tag">WebGL</span><span class="project-tag">PBR Materials</span><span class="project-tag">JavaScript</span></div>
+          <h3 class="project-title">3D Gaming Laptop Showroom</h3>
+          <p class="project-desc">Cinematic interactive 3D showcase featuring PBR materials, CubeCamera environment reflections, dynamic lighting, and smooth camera controls. Extensive library compatibility debugging across Three.js r128.</p>
+          <div class="project-impact"><strong>Business Impact</strong>Demonstrates advanced frontend engineering — WebGL-powered visual experiences that rival native desktop software quality in the browser.</div>
+          <div class="project-links">
+            <a class="project-link demo disabled">🔨 Coming Soon</a>
+            <a href="https://github.com/paachal" target="_blank" rel="noopener" class="project-link github">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 8 -->
+      <div class="project-card reveal delay-1" data-tags="automation" data-title="XAUUSD XAGUSD Scalping Bot">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#0D1220,#111827)">
+          <div class="project-thumb-icon">📊</div>
+          <span class="project-badge private">Private</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">MQL5</span><span class="project-tag">MetaTrader 5</span><span class="project-tag">Automation</span></div>
+          <h3 class="project-title">XAUUSD / XAGUSD Scalping Bot</h3>
+          <p class="project-desc">Automated Support & Resistance scalping bot for Gold and Silver. M5+M1 confluence entry logic, trailing stop management, and a cross-instrument trade analysis dashboard for performance visualisation.</p>
+          <div class="project-impact"><strong>Business Impact</strong>Demonstrates financial automation and algorithmic trading expertise — eliminating emotional bias from systematic trading strategies.</div>
+          <div class="project-links">
+            <a class="project-link demo disabled">🔒 Private</a>
+            <a class="project-link github" style="opacity:.5;pointer-events:none">Private</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 9 -->
+      <div class="project-card reveal delay-2" data-tags="automation" data-title="Developer Flyer Generator">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#0D1220,#111827)">
+          <div class="project-thumb-icon">🎨</div>
+          <span class="project-badge">In Progress</span>
+        </div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">Playwright</span><span class="project-tag">Python</span><span class="project-tag">Automation</span></div>
+          <h3 class="project-title">Developer Flyer Generator</h3>
+          <p class="project-desc">Programmatic flyer generation system producing professional PNG outputs from HTML/CSS designs via Playwright. Eliminates dependence on external design software for developer marketing assets.</p>
+          <div class="project-impact"><strong>Business Impact</strong>Illustrates creative automation — code as a design tool, turning repeatable creative tasks into maintainable, version-controlled pipelines.</p>
+          <div class="project-links">
+            <a class="project-link demo disabled">🔨 Coming Soon</a>
+            <a href="https://github.com/paachal" target="_blank" rel="noopener" class="project-link github">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label reveal">Experience</p>
+    <h2 class="section-title reveal delay-1">What I've Built &<br/><span class="grad-text">How I Work</span></h2>
+    <div class="experience-layout">
+      <div class="exp-sidebar reveal-left">
+        <div class="exp-sidebar-item active" onclick="switchExp(0)">
+          <h4>AI Application Development</h4>
+          <p>2022 — Present</p>
+        </div>
+        <div class="exp-sidebar-item" onclick="switchExp(1)">
+          <h4>Backend Engineering</h4>
+          <p>2021 — Present</p>
+        </div>
+        <div class="exp-sidebar-item" onclick="switchExp(2)">
+          <h4>Computer Vision Systems</h4>
+          <p>2023 — Present</p>
+        </div>
+        <div class="exp-sidebar-item" onclick="switchExp(3)">
+          <h4>Trading Technology</h4>
+          <p>2023 — Present</p>
+        </div>
+        <div class="exp-sidebar-item" onclick="switchExp(4)">
+          <h4>Academic & Research</h4>
+          <p>2021 — Present</p>
+        </div>
+      </div>
+      <div class="exp-main reveal delay-2">
+        <div class="exp-entry active" id="exp-0">
+          <h3>AI Application & Expert System Development</h3>
+          <p class="exp-period">// 2022 — Present · Self-Directed & Freelance</p>
+          <ul class="exp-list">
+            <li>Designed and deployed multiple AI-powered web applications across healthcare, automotive, and agriculture domains — each addressing a distinct real-world problem.</li>
+            <li>Architected rule-based expert systems using MongoDB as the knowledge base, with FastAPI inference endpoints serving structured diagnosis outputs.</li>
+            <li>Integrated the Anthropic Claude API into productivity tools, building LLM-powered applications with single-file deployment targets.</li>
+            <li>Trained and deployed MobileNetV2 image classification models for crop disease detection using the PlantVillage dataset with TensorFlow/Keras.</li>
+            <li>Developed public transport optimisation algorithms combining route scoring, fare estimation, and journey time modelling.</li>
+          </ul>
+        </div>
+        <div class="exp-entry" id="exp-1">
+          <h3>Backend API Engineering</h3>
+          <p class="exp-period">// 2021 — Present · Self-Directed & Freelance</p>
+          <ul class="exp-list">
+            <li>Designed and implemented production FastAPI backends for 9+ applications currently live on Render.</li>
+            <li>Architected MongoDB schemas for complex domains — attendance records, diagnostic knowledge bases, route data, and user authentication systems.</li>
+            <li>Built multi-factor authentication flows combining JWT tokens, device fingerprinting, QR codes, and biometric verification into a single workflow.</li>
+            <li>Implemented geofencing logic for institutional attendance management, combining GPS coordinate validation with real-time presence detection.</li>
+            <li>Translated complex domain requirements — vehicle diagnostics, medical triage, transport routing — into maintainable, documented REST APIs.</li>
+          </ul>
+        </div>
+        <div class="exp-entry" id="exp-2">
+          <h3>Computer Vision System Development</h3>
+          <p class="exp-period">// 2023 — Present · Self-Directed</p>
+          <ul class="exp-list">
+            <li>Built a multi-mechanism identity verification pipeline combining real-time facial recognition, liveness detection, and QR authentication for an institutional attendance system.</li>
+            <li>Integrated MediaPipe face mesh and landmark detection into a FastAPI/JavaScript frontend stack with mobile-optimised camera capture.</li>
+            <li>Developed image preprocessing and classification pipelines for plant disease detection, achieving reliable inference on farmer-uploaded field photos.</li>
+            <li>Solved challenging engineering problems around camera permission handling, lighting conditions, and cross-device compatibility in browser-based CV applications.</li>
+          </ul>
+        </div>
+        <div class="exp-entry" id="exp-3">
+          <h3>Trading Technology & Automation</h3>
+          <p class="exp-period">// 2023 — Present · Personal</p>
+          <ul class="exp-list">
+            <li>Developed an automated Support & Resistance scalping strategy in MQL5 for MetaTrader 5, targeting XAUUSD and XAGUSDm on M5/M1 timeframes.</li>
+            <li>Implemented dynamic trailing stop management and confluence entry logic to manage live micro-lot accounts on Exness.</li>
+            <li>Built a trade analysis dashboard to visualise trailing stop behaviour and performance metrics across instruments.</li>
+            <li>Diagnosed and resolved live trade management bugs including trailing stop failures in volatile Gold and Silver market conditions.</li>
+          </ul>
+        </div>
+        <div class="exp-entry" id="exp-4">
+          <h3>Academic & Research Projects</h3>
+          <p class="exp-period">// 2021 — Present · FUTO, Owerri</p>
+          <ul class="exp-list">
+            <li>Designed a geo-fenced facial recognition attendance management system as a hardware/software academic project, combining IoT concepts with web-based verification.</li>
+            <li>Developed a crop disease detection web application as the primary AI course project for IFT512 (Intelligent Systems), applying CNN transfer learning to agricultural problems.</li>
+            <li>Applied expert system theory to practical domains — vehicle diagnostics and medical symptom checking — bridging coursework with deployed, usable software.</li>
+            <li>Maintained strong theoretical grounding in intelligent systems, knowledge representation, and inference engine design alongside practical engineering work.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY WORK WITH ME -->
+<section id="why" style="background:var(--bg-surface)">
+  <div class="container">
+    <p class="section-label reveal">Why Me</p>
+    <h2 class="section-title reveal delay-1">What Sets This Work<br/><span class="grad-text">Apart From the Rest</span></h2>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🚀</div>
+        <h3 class="why-title">I Ship</h3>
+        <p class="why-text">Live applications at verifiable URLs. Not side projects that exist only in a GitHub readme — systems deployed, reachable, and working in production.</p>
+      </div>
+      <div class="why-card reveal delay-1">
+        <div class="why-icon">🎯</div>
+        <h3 class="why-title">Outcome-First Thinking</h3>
+        <p class="why-text">Every architecture decision traces back to a concrete problem. I don't add complexity for its own sake — I add it because a real constraint demands it.</p>
+      </div>
+      <div class="why-card reveal delay-2">
+        <div class="why-icon">🧩</div>
+        <h3 class="why-title">Cross-Domain Range</h3>
+        <p class="why-text">Healthcare, agriculture, transport, finance, education. Real problems across different industries requiring genuinely different technical approaches.</p>
+      </div>
+      <div class="why-card reveal delay-3">
+        <div class="why-icon">🔑</div>
+        <h3 class="why-title">Full Ownership</h3>
+        <p class="why-text">I can take a brief from a conversation to a working deployment without a team. Database design, API logic, frontend, and deployment — owned end to end.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🧠</div>
+        <h3 class="why-title">AI That Makes Decisions</h3>
+        <p class="why-text">Not just wrappers around existing models — inference engines, knowledge bases, custom-trained classifiers, and LLM integrations designed for specific decision contexts.</p>
+      </div>
+      <div class="why-card reveal delay-1">
+        <div class="why-icon">📈</div>
+        <h3 class="why-title">Learning Velocity</h3>
+        <p class="why-text">From Python scripting to expert systems, computer vision, and trading automation — the scope expands consistently. Whatever the next problem requires, I'll build it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <p class="section-label reveal">Testimonials</p>
+    <h2 class="section-title reveal delay-1">What Clients<br/><span class="grad-text">Will Say</span></h2>
+    <p class="section-subtitle reveal delay-2">Reviews from clients and collaborators are on their way. Check back soon.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-avatar">👤</div>
+        <p class="testimonial-placeholder">Testimonial coming soon — this space is reserved for a verified client review.</p>
+        <p class="testimonial-coming">// AWAITING REVIEW</p>
+      </div>
+      <div class="testimonial-card reveal delay-1">
+        <div class="testimonial-avatar">👤</div>
+        <p class="testimonial-placeholder">Testimonial coming soon — this space is reserved for a verified client review.</p>
+        <p class="testimonial-coming">// AWAITING REVIEW</p>
+      </div>
+      <div class="testimonial-card reveal delay-2">
+        <div class="testimonial-avatar">👤</div>
+        <p class="testimonial-placeholder">Testimonial coming soon — this space is reserved for a verified client review.</p>
+        <p class="testimonial-coming">// AWAITING REVIEW</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label reveal">Contact</p>
+    <h2 class="section-title reveal delay-1"><span class="grad-text">Have an idea worth building?</span><br/>Let's talk.</h2>
+    <p class="section-subtitle reveal delay-2" style="margin-bottom:0">I respond to every serious enquiry. Drop a message and I'll reply within 24 hours.</p>
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <h3>Reach me directly</h3>
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div>
+            <p class="contact-item-label">EMAIL</p>
+            <p class="contact-item-value"><a href="mailto:paschal0623chizi@gmail.com">paschal0623chizi@gmail.com</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📱</div>
+          <div>
+            <p class="contact-item-label">PHONE / WHATSAPP</p>
+            <p class="contact-item-value"><a href="tel:+2348065627691">+234 806 562 7691</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <p class="contact-item-label">LOCATION</p>
+            <p class="contact-item-value">Nigeria (Remote-ready)</p>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="https://github.com/paachal" target="_blank" rel="noopener" class="social-link" title="GitHub" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:var(--text-secondary)"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/nkwopara-paschal-420374308/" target="_blank" rel="noopener" class="social-link" title="LinkedIn" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:var(--text-secondary)"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="https://x.com" target="_blank" rel="noopener" class="social-link" title="X / Twitter" aria-label="X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:var(--text-secondary)"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.258 5.63 5.906-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="reveal delay-2">
+        <div class="contact-form">
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group" id="fg-name">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name"/>
+                <span class="error-msg">Please enter your name</span>
+              </div>
+              <div class="form-group" id="fg-email">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email"/>
+                <span class="error-msg">Please enter a valid email</span>
+              </div>
+            </div>
+            <div class="form-group" id="fg-subject">
+              <label for="subject">Type of Work</label>
+              <select id="subject" name="subject">
+                <option value="">Select a service...</option>
+                <option>Full Stack Web Development</option>
+                <option>Backend API Development</option>
+                <option>AI Application Development</option>
+                <option>Expert System Development</option>
+                <option>Computer Vision Solutions</option>
+                <option>Automation Solutions</option>
+                <option>Trading Technology</option>
+                <option>Technical Consulting</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group" id="fg-message">
+              <label for="message">Tell me about your project</label>
+              <textarea id="message" name="message" placeholder="Describe the problem you want solved, the outcome you need, and your timeline..."></textarea>
+              <span class="error-msg">Please describe your project</span>
+            </div>
+            <button type="submit" class="btn-submit">Send Message →</button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <div style="font-size:2.5rem;margin-bottom:1rem">✅</div>
+            <strong>Message sent!</strong><br/>I'll respond within 24 hours.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Paschal.dev</div>
+    <p class="footer-copy">© 2025 Nkwopara Onyedikachi Paschal. Built with precision.</p>
+    <a href="#hero" class="back-to-top">↑ Back to top</a>
+  </div>
+</footer>
+
+<script>
+// ── LOADER ──────────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  }, 1900);
+});
+
+// ── NAVBAR SCROLL ────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ── MOBILE MENU ──────────────────────────────────────
+function toggleMobile() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ── TYPED HERO TEXT ──────────────────────────────────
+const roles = [
+  'Full Stack Developer',
+  'FastAPI Specialist',
+  'Backend Engineer',
+  'AI Systems Developer',
+  'Expert Systems Engineer',
+  'Computer Vision Developer',
+  'Python Developer',
+];
+let roleIdx = 0, charIdx = 0, deleting = false;
+const typedEl = document.getElementById('typed-text');
+function type() {
+  const current = roles[roleIdx];
+  if (deleting) {
+    typedEl.textContent = current.slice(0, --charIdx);
+    if (charIdx === 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; setTimeout(type, 400); return; }
+    setTimeout(type, 40);
+  } else {
+    typedEl.textContent = current.slice(0, ++charIdx);
+    if (charIdx === current.length) { deleting = true; setTimeout(type, 2200); return; }
+    setTimeout(type, 75);
+  }
+}
+setTimeout(type, 2200);
+
+// ── REVEAL ON SCROLL ─────────────────────────────────
+const revealEls = document.querySelectorAll('.reveal,.reveal-left');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => obs.observe(el));
+
+// ── PROJECT FILTER ────────────────────────────────────
+document.querySelectorAll('.filter-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterProjects();
+  });
+});
+document.getElementById('projectSearch').addEventListener('input', filterProjects);
+
+function filterProjects() {
+  const filter = document.querySelector('.filter-tab.active').dataset.filter;
+  const query = document.getElementById('projectSearch').value.toLowerCase();
+  document.querySelectorAll('.project-card').forEach(card => {
+    const tags = card.dataset.tags || '';
+    const title = card.dataset.title.toLowerCase();
+    const matchFilter = filter === 'all' || tags.includes(filter);
+    const matchSearch = !query || title.includes(query) || tags.includes(query);
+    card.classList.toggle('hidden', !(matchFilter && matchSearch));
+  });
+}
+
+// ── EXPERIENCE TABS ───────────────────────────────────
+function switchExp(idx) {
+  document.querySelectorAll('.exp-sidebar-item').forEach((el, i) => el.classList.toggle('active', i === idx));
+  document.querySelectorAll('.exp-entry').forEach((el, i) => el.classList.toggle('active', i === idx));
+}
+
+// ── CONTACT FORM ──────────────────────────────────────
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let valid = true;
+  const checks = [
+    { id: 'fg-name', inputId: 'name', test: v => v.trim().length > 1 },
+    { id: 'fg-email', inputId: 'email', test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+    { id: 'fg-message', inputId: 'message', test: v => v.trim().length > 10 },
+  ];
+  checks.forEach(({ id, inputId, test }) => {
+    const fg = document.getElementById(id);
+    const val = document.getElementById(inputId).value;
+    fg.classList.toggle('has-error', !test(val));
+    if (!test(val)) valid = false;
+  });
+  if (!valid) return;
+  // Simulate send
+  const mailto = `mailto:paschal0623chizi@gmail.com?subject=${encodeURIComponent('Portfolio Enquiry: ' + document.getElementById('subject').value)}&body=${encodeURIComponent('Name: ' + document.getElementById('name').value + '\n\nMessage:\n' + document.getElementById('message').value)}`;
+  window.location.href = mailto;
+  this.style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+});
+
+// ── THEME TOGGLE (minimal) ────────────────────────────
+let lightMode = false;
+function toggleTheme() {
+  lightMode = !lightMode;
+  if (lightMode) {
+    document.documentElement.style.setProperty('--bg-base','#F8FAFC');
+    document.documentElement.style.setProperty('--bg-surface','#F1F5F9');
+    document.documentElement.style.setProperty('--bg-card','#FFFFFF');
+    document.documentElement.style.setProperty('--bg-card-hover','#F8FAFC');
+    document.documentElement.style.setProperty('--text-primary','#0F172A');
+    document.documentElement.style.setProperty('--text-secondary','#475569');
+    document.documentElement.style.setProperty('--text-muted','#94A3B8');
+    document.documentElement.style.setProperty('--border','#E2E8F0');
+  } else {
+    document.documentElement.style.setProperty('--bg-base','#080B14');
+    document.documentElement.style.setProperty('--bg-surface','#0D1220');
+    document.documentElement.style.setProperty('--bg-card','#111827');
+    document.documentElement.style.setProperty('--bg-card-hover','#161e2e');
+    document.documentElement.style.setProperty('--text-primary','#F0F4FF');
+    document.documentElement.style.setProperty('--text-secondary','#94A3B8');
+    document.documentElement.style.setProperty('--text-muted','#4A5568');
+    document.documentElement.style.setProperty('--border','#1E293B');
+  }
+}
+</script>
+</body>
+</html>
